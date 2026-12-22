@@ -8,7 +8,7 @@ published: true
 devtoUrl: "https://dev.to/olliechurch/every-service-i-build-will-die-3i8g"
 ---
 
-Every service I buld will die. And that's exactly the point.
+Every service I build will die. And that's exactly the point.
 
 I'm a senior software engineer at Ontime Payments, a fintech startup enabling direct-from-salary bill payments. We've deliberately built a modular, event-driven serverless architecture, and every service within it is expected to be replaced eventually. Some won't be. But we build as if they will, and that shapes everything.
 
