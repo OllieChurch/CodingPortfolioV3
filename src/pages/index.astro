@@ -82,7 +82,9 @@ const techStack = [
           Founding Software Engineer @ Ontime Payments
         </p>
         <p class="mt-2 text-gray-400">
-          Building payments infrastructure with serverless and .NET on AWS.
+          I build payments software on AWS, and I write about building with AI:
+          what I trust it with, what I don't, and how to make software that
+          lasts.
         </p>
       </div>
       <img
@@ -93,15 +95,31 @@ const techStack = [
     </div>
   </section>
 
-  <!-- Tech stack -->
+  <!-- Latest Posts -->
   <section class="mx-auto max-w-4xl px-4 pb-12">
-    <h2 class="font-mono text-lg text-gray-400">stack</h2>
-    <div class="mt-4 flex flex-wrap gap-2">
+    <div class="flex items-baseline justify-between gap-3">
+      <h2 class="font-mono text-lg text-gray-400">latest_posts</h2>
+      <a href="/blog" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
+        see more →
+      </a>
+    </div>
+    <div class="mt-6 grid gap-4">
       {
-        techStack.map((tech) => (
-          <span class="rounded-full border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] px-3 py-1 text-sm text-[var(--color-cyan)] transition-colors hover:border-[var(--color-purple)]">
-            {tech}
-          </span>
+        latestPosts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            date={post.data.date}
+            description={post.data.description}
+            tags={post.data.tags}
+            slug={post.id}
+            readingTime={getReadingTime(post.body)}
+            image={post.data.image}
+            commentCount={
+              post.data.devtoUrl
+                ? commentCounts.get(post.data.devtoUrl)
+                : undefined
+            }
+          />
         ))
       }
     </div>
@@ -117,6 +135,20 @@ const techStack = [
     </div>
     <div class="mt-6">
       <Timeline entries={timelineEntries} />
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="mx-auto max-w-4xl px-4 pb-12">
+    <h2 class="font-mono text-lg text-gray-400">stack</h2>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {
+        techStack.map((tech) => (
+          <span class="rounded-full border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] px-3 py-1 text-sm text-[var(--color-cyan)] transition-colors hover:border-[var(--color-purple)]">
+            {tech}
+          </span>
+        ))
+      }
     </div>
   </section>
 
@@ -543,36 +575,6 @@ const techStack = [
       document.addEventListener("astro:after-swap", initSlotMachine);
     })();
   </script>
-
-  <!-- Latest Posts -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <div class="flex items-baseline justify-between gap-3">
-      <h2 class="font-mono text-lg text-gray-400">latest_posts</h2>
-      <a href="/blog" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
-        see more →
-      </a>
-    </div>
-    <div class="mt-6 grid gap-4">
-      {
-        latestPosts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            date={post.data.date}
-            description={post.data.description}
-            tags={post.data.tags}
-            slug={post.id}
-            readingTime={getReadingTime(post.body)}
-            image={post.data.image}
-            commentCount={
-              post.data.devtoUrl
-                ? commentCounts.get(post.data.devtoUrl)
-                : undefined
-            }
-          />
-        ))
-      }
-    </div>
-  </section>
 
   <!-- Links -->
   <section class="mx-auto max-w-4xl px-4 pb-16">
