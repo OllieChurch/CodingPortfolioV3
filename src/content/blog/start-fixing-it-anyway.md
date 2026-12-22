@@ -2,7 +2,7 @@
 title: "Don't understand the system? Start fixing it anyway."
 date: 2026-04-01
 description: "Nearly 1,000 faults. No monitoring. No useful documentation. Understanding the system wasn't the first step. It was a byproduct of fixing it."
-tags: ["monitroring", "microservices", "architecture", "devops"]
+tags: ["monitoring", "microservices", "architecture", "devops"]
 image: "https://dev-to-uploads.s3.amazonaws.com/uploads/articles/gf8fgcc77dnjydsbl4dr.png"
 published: true
 devtoUrl: "https://dev.to/olliechurch/dont-understand-the-system-start-fixing-it-anyway-3ka2"
