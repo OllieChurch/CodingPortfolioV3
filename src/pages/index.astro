@@ -2,16 +2,19 @@
 // Static: built at deploy time and served from the CDN.
 export const prerender = true;
 
+import "@fontsource-variable/figtree";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomePostCard from "../components/HomePostCard.astro";
+import SlotMachine from "../components/SlotMachine.astro";
 import Timeline from "../components/Timeline.astro";
-import PostCard from "../components/PostCard.astro";
 import { getCollection } from "astro:content";
 import { getLatestPosts } from "../data/posts";
 import { getReadingTime } from "../data/readingTime";
 import { getDevtoCommentCounts } from "../data/devtoComments";
+import { formatTalkMonth, sortedTalks } from "../data/talks";
 
 const posts = await getCollection("blog");
-const latestPosts = getLatestPosts(posts, 2);
+const latestPosts = getLatestPosts(posts, 3);
 
 // Build-time Dev.to comment counts for the latest-post cards (refreshes on deploy).
 const commentCounts = await getDevtoCommentCounts(
@@ -20,18 +23,36 @@ const commentCounts = await getDevtoCommentCounts(
     .filter((u): u is string => typeof u === "string"),
 );
 
+const postCards = latestPosts.map((post) => ({
+  title: post.data.title,
+  date: post.data.date,
+  description: post.data.description,
+  slug: post.id,
+  image: post.data.image,
+  readingTime: getReadingTime(post.body),
+  commentCount: post.data.devtoUrl
+    ? commentCounts.get(post.data.devtoUrl)
+    : undefined,
+}));
+const [newestPost, ...olderPosts] = postCards;
+
+// Newest first.
 const timelineEntries = [
   {
-    year: "2016",
-    title: "Graduated from Guildford School of Acting",
+    year: "2024",
+    title: "Founding Software Engineer, Ontime Payments",
     description:
-      "Three years of drama school, then a few years of acting, odd jobs, and figuring out what came next.",
+      "Building payments infrastructure with serverless and .NET on AWS.",
   },
   {
-    year: "2018",
-    title: "Escape Room Manager",
-    description:
-      "Started managing an escape room. Built electronics, designed puzzles, and discovered I really liked solving problems.",
+    year: "2023",
+    title: "Promoted to Software Engineer",
+    description: "Taking on more ownership across the stack.",
+  },
+  {
+    year: "2022",
+    title: "Career Transition. Junior Developer, Salary Finance",
+    description: "Made the leap into software development professionally.",
   },
   {
     year: "2020",
@@ -40,20 +61,16 @@ const timelineEntries = [
       "The pandemic hit, and suddenly there was time. Picked up web development full-time and never looked back.",
   },
   {
-    year: "2022",
-    title: "Career Transition. Junior Developer, Salary Finance",
-    description: "Made the leap into software development professionally.",
-  },
-  {
-    year: "2023",
-    title: "Promoted to Software Engineer",
-    description: "Taking on more ownership across the stack.",
-  },
-  {
-    year: "2024",
-    title: "Founding Software Engineer, Ontime Payments",
+    year: "2018",
+    title: "Escape Room Manager",
     description:
-      "Building payments infrastructure with serverless and .NET on AWS.",
+      "Started managing an escape room. Built electronics, designed puzzles, and discovered I really liked solving problems.",
+  },
+  {
+    year: "2016",
+    title: "Graduated from Guildford School of Acting",
+    description:
+      "Three years of drama school, then a few years of acting, odd jobs, and figuring out what came next.",
   },
 ];
 
@@ -66,544 +83,138 @@ const techStack = [
   "Vue",
   "React",
 ];
+
+const links = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/olliechurch" },
+  { label: "GitHub", href: "https://github.com/olliechurch" },
+  { label: "olliemchurch@gmail.com", href: "mailto:olliemchurch@gmail.com" },
+];
 ---
 
-<BaseLayout title="Ollie Church // Software Engineer">
-  <!-- Hero -->
-  <section class="mx-auto max-w-4xl px-4 pt-16 pb-12">
-    <div
-      class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
+<BaseLayout title="Ollie Church // Software Engineer" bodyClass="home">
+  <!-- On a phone: profile, career, posts, talks, off duty, links. On a wide
+       screen the profile, off duty and links share the left column. -->
+  <div
+    class="mx-auto grid max-w-[1200px] gap-y-14 px-5 pt-8 pb-12 sm:px-8 lg:grid-cols-[370px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8 lg:pt-10"
+  >
+    <!-- Profile -->
+    <section
+      class="mt-[90px] rounded-[2.25rem] bg-[var(--color-bg-dark-card)] px-7 pb-8 shadow-2xl shadow-black/50 lg:col-start-1 lg:row-start-1"
     >
-      <div>
-        <h1 class="text-4xl font-bold text-[var(--color-cyan)] sm:text-5xl">
-          Ollie Church
-        </h1>
-        <p class="mt-3 text-xl text-gray-300">
-          Founding Software Engineer @ Ontime Payments
-        </p>
-        <p class="mt-2 text-gray-400">
-          Building payments infrastructure with serverless and .NET on AWS.
-        </p>
-      </div>
       <img
         src="/ollie-profile.jpg"
         alt="Ollie Church"
-        class="order-first md:order-last h-48 w-48 shrink-0 rounded-xl object-cover"
+        width="236"
+        height="236"
+        class="-mt-[90px] size-[236px] rounded-full object-cover object-[58%_34%] shadow-xl shadow-black/50"
       />
-    </div>
-  </section>
+      <h1 class="mt-6 text-[2.75rem] leading-none font-extrabold tracking-tight text-white">
+        Ollie Church
+      </h1>
+      <p class="mt-4 text-xl leading-snug font-semibold text-balance text-white">
+        Founding Software Engineer @ Ontime Payments
+      </p>
+      <p class="mt-2 text-base leading-normal text-gray-300">
+        Building payments infrastructure with serverless and .NET on AWS.
+      </p>
+      <h2 class="mt-6 text-base font-bold text-white">Stack</h2>
+      <p class="mt-0.5 text-base leading-relaxed text-gray-300">
+        {techStack.join(", ")}
+      </p>
+    </section>
 
-  <!-- Tech stack -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <h2 class="font-mono text-lg text-gray-400">stack</h2>
-    <div class="mt-4 flex flex-wrap gap-2">
-      {
-        techStack.map((tech) => (
-          <span class="rounded-full border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] px-3 py-1 text-sm text-[var(--color-cyan)] transition-colors hover:border-[var(--color-purple)]">
-            {tech}
-          </span>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Career Timeline -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <div class="flex items-baseline justify-between gap-3">
-      <h2 class="font-mono text-lg text-gray-400">career</h2>
-      <a href="/work" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
-        see more →
-      </a>
-    </div>
-    <div class="mt-6">
-      <Timeline entries={timelineEntries} />
-    </div>
-  </section>
-
-  <!-- Latest Posts -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <div class="flex items-baseline justify-between gap-3">
-      <h2 class="font-mono text-lg text-gray-400">latest_posts</h2>
-      <a href="/blog" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
-        see more →
-      </a>
-    </div>
-    <div class="mt-6 grid gap-4">
-      {
-        latestPosts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            date={post.data.date}
-            description={post.data.description}
-            tags={post.data.tags}
-            slug={post.id}
-            readingTime={getReadingTime(post.body)}
-            image={post.data.image}
-            commentCount={
-              post.data.devtoUrl
-                ? commentCounts.get(post.data.devtoUrl)
-                : undefined
-            }
-          />
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Off Duty -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <h2 class="font-mono text-lg text-gray-400">off_duty</h2>
-    <div class="mt-4 flex flex-col md:flex-row gap-4 md:gap-10">
-      <!-- Description (mobile: first, desktop: right) -->
-      <div class="flex flex-col justify-center gap-3 order-1 md:order-3">
-        <p
-          class="font-mono text-xs text-[var(--color-purple-light)] uppercase tracking-wider"
-        >
-          away from the keyboard
-        </p>
-        <p class="text-sm leading-relaxed text-gray-400">
-          When I'm not writing code, you'll probably find me deep in a <em
-            class="text-gray-200 not-italic font-medium">board game</em
-          >, hunting for the next great <em
-            class="text-gray-200 not-italic font-medium">escape room</em
-          >, planning the next <em class="text-gray-200 not-italic font-medium"
-            >trip abroad</em
-          >, or losing hours to whatever <em
-            class="text-gray-200 not-italic font-medium">video game</em
-          > has its hooks in me. There's always <em
-            class="text-gray-200 not-italic font-medium">music</em
-          > on, and I drink far too much <em
-            class="text-gray-200 not-italic font-medium">tea</em
-          >.
-        </p>
-        <p class="text-xs text-gray-500 italic">
-          Match three reels to find out more.
-        </p>
-      </div>
-      <!-- Slot machine + fact (mobile: stacked below description, desktop: left column) -->
-      <div class="flex flex-col gap-3 shrink-0 order-2 md:order-1">
-        <!-- Fact display -->
-        <div
-          id="fact-box"
-          class="flex items-center gap-4 rounded-xl border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] p-4 md:w-0 md:min-w-full"
-        >
-          <span id="fact-emoji" class="text-4xl shrink-0">🎰</span>
-          <div class="min-w-0">
-            <p
-              id="fact-label"
-              class="text-sm font-semibold text-[var(--color-cyan)]"
-            >
-              No match yet
-            </p>
-            <p
-              id="fact-detail"
-              class="mt-0.5 text-xs leading-relaxed text-gray-400 min-h-[2.4375rem]"
-            >
-              Line up three of a kind to unlock a fact.
-            </p>
-          </div>
+    <!-- Work -->
+    <div
+      class="flex min-w-0 flex-col gap-14 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-4"
+    >
+      <section>
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <h2 class="text-2xl font-bold text-white">Career</h2>
+          <a href="/work" aria-label="See more: Career" class="text-sm font-semibold whitespace-nowrap text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+            see more →
+          </a>
         </div>
-        <!-- Reels + spin button -->
-        <div
-          id="slot-row"
-          class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
-        >
-          <div
-            class="flex gap-1.5 rounded-xl border border-[var(--color-purple)]/40 bg-[var(--color-bg-dark)] p-2 w-full sm:w-auto justify-center"
-          >
-            <div
-              class="h-20 w-20 flex-1 sm:flex-none sm:h-24 sm:w-24 overflow-hidden rounded-lg bg-[var(--color-bg-dark-surface)]"
-            >
-              <div
-                id="reel-0"
-                class="text-5xl sm:text-6xl leading-[80px] sm:leading-[96px] text-center"
-              >
-                🎮
-              </div>
-            </div>
-            <div
-              class="h-20 w-20 flex-1 sm:flex-none sm:h-24 sm:w-24 overflow-hidden rounded-lg bg-[var(--color-bg-dark-surface)]"
-            >
-              <div
-                id="reel-1"
-                class="text-5xl sm:text-6xl leading-[80px] sm:leading-[96px] text-center"
-              >
-                🎲
-              </div>
-            </div>
-            <div
-              class="h-20 w-20 flex-1 sm:flex-none sm:h-24 sm:w-24 overflow-hidden rounded-lg bg-[var(--color-bg-dark-surface)]"
-            >
-              <div
-                id="reel-2"
-                class="text-5xl sm:text-6xl leading-[80px] sm:leading-[96px] text-center"
-              >
-                ☕
-              </div>
-            </div>
-          </div>
-          <button
-            id="slot-spin"
-            class="cursor-pointer rounded-lg border border-[var(--color-purple)] bg-[var(--color-bg-dark-surface)] py-2.5 sm:py-0 sm:self-stretch sm:px-4 font-mono text-sm text-[var(--color-purple-light)] transition-all hover:bg-[var(--color-purple)] hover:text-white active:scale-95 w-full sm:w-auto"
-          >
-            spin
-          </button>
+        <Timeline entries={timelineEntries} />
+      </section>
+
+      <section>
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <h2 class="text-2xl font-bold text-white">Latest posts</h2>
+          <a href="/blog" aria-label="See more: Latest posts" class="text-sm font-semibold whitespace-nowrap text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+            see more →
+          </a>
         </div>
-      </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <HomePostCard {...newestPost} featured />
+          </div>
+          {olderPosts.map((post) => <HomePostCard {...post} />)}
+        </div>
+      </section>
+
+      <section>
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <h2 class="text-2xl font-bold text-white">Talks and podcasts</h2>
+          <a href="/work#talks_and_podcasts" aria-label="See more: Talks and podcasts" class="text-sm font-semibold whitespace-nowrap text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+            see more →
+          </a>
+        </div>
+        <div class="grid gap-7 sm:grid-cols-2">
+          {
+            sortedTalks.slice(0, 2).map((talk) => (
+              <div>
+                <h3 class="text-base leading-snug font-semibold text-white">{talk.title}</h3>
+                <p class="mt-1 text-sm text-gray-400">
+                  {talk.audience} · {formatTalkMonth(talk.date)}
+                </p>
+                <a
+                  href={talk.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${talk.action}: ${talk.title}`}
+                  class="inline-block py-2 font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white"
+                >
+                  {talk.action}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
     </div>
-    <canvas
-      id="confetti-canvas"
-      class="pointer-events-none fixed inset-0 z-50 h-full w-full"
-      style="display:none;"></canvas>
-  </section>
 
-  <!-- Off Duty Script -->
-  <script is:inline>
-    (function () {
-      var slots = [
-        {
-          emoji: "🎮",
-          facts: [
-            {
-              label: "Reliable Favourites",
-              detail:
-                "Age Of Empires IV, Company Of Heroes 2, Valheim, Wildlands, Arc Raiders"
-            },
-            {
-              label: "Platform",
-              detail:
-                "I spent a long time as a console gamer, but now I mostly play on PC."
-            },
-            {
-              label: "Playing Now",
-              detail:
-                "Distributrains... which is as boring as it sounds to most \"normal\" people.",
-            },
-            {
-              label: "Most played",
-              detail:
-                "Factorio! Let me just sort out the copper plate bottleneck and then... oh god it's 3am!",
-            },
-          ],
-        },
-        {
-          emoji: "🎲",
-          facts: [
-            {
-              label: "Currently playing",
-              detail:
-                "Pandemic Legacy [Season 2]. Managing world supplies and disease through a post-apocalyptic campaign.",
-            },
-            {
-              label: "Takes all day",
-              detail:
-                "Mansions Of Madness. Lovecraftian, story-led, co-operative. You'll go insane or die trying.",
-            },
-            {
-              label: "Best 2 player",
-              detail:
-                "7 Wonders Duel. Multiple strategies. Forced to play what you've got rather than repeating each time",
-            },
-          ],
-        },
-        {
-          emoji: "✈️",
-          facts: [
-            {
-              label: "Last big trip",
-              detail:
-                "Nepal. Temples, mountains and seeing a leopard in the wild.",
-            },
-            {
-              label: "Next big trip",
-              detail:
-                "Canada. For the incredible mountain views, whales and bears.",
-            },
-            {
-              label: "Favourite trip",
-              detail:
-                "Driving start to finish on Route 66 in an open-top Mustang.",
-            },
-            {
-              label: "Memorable UK trip",
-              detail:
-                "Climbing Yr Wyddfa. Luckily the clouds cleared when we got to the top.",
-            },
-          ],
-        },
-        {
-          emoji: "☕",
-          facts: [
-            {
-              label: "Fuel",
-              detail:
-                "Tea. Always tea. Builder's strength, splash of milk, no sugar.",
-            },
-          ],
-        },
-        {
-          emoji: "🔐",
-          facts: [
-            {
-              label: "Favourite escape room",
-              detail:
-                "Secret Subway by E-Exit in Budapest. Fun puzzles and a moving escape pod.",
-            },
-            {
-              label: "Most impressive escape room set",
-              detail:
-                "Pirate Bay by Mystique Room in Budapest. A 3 story pirate ship!",
-            },
-            {
-              label: "Escape room win rate",
-              detail: "96.8% success rate and going strong",
-            },
-            {
-              label: "Rooms played",
-              detail: "125 escape rooms across 6 countries and counting.",
-            },
-          ],
-        },
-        {
-          emoji: "🎵",
-          facts: [
-            {
-              label: "Coding playlist",
-              detail:
-                "No lyrics. A lot of game soundtracks and cosy coffee shop jazz.",
-            },
-            {
-              label: "Off-duty listening",
-              detail:
-                "My library has everything from Paramore to Einaudi to Sondheim.",
-            },
-          ],
-        },
-      ];
-      var emojis = slots.map(function (s) {
-        return s.emoji;
-      });
+    <div class="min-w-0 lg:col-start-1 lg:row-start-2">
+      <!-- Off duty -->
+      <section
+        class="rounded-[2.25rem] bg-[var(--color-bg-dark-card)] px-6 py-8 shadow-2xl shadow-black/50"
+      >
+        <h2 class="text-2xl font-bold text-white">Off duty</h2>
+        <p class="mt-3 mb-5 text-base leading-relaxed text-gray-300">
+          When I'm not writing code, you'll probably find me deep in a <strong class="font-semibold text-white">board game</strong>, hunting for the next great <strong class="font-semibold text-white">escape room</strong>, planning the next <strong class="font-semibold text-white">trip abroad</strong>, or losing hours to whatever <strong class="font-semibold text-white">video game</strong> has its hooks in me. There's always <strong class="font-semibold text-white">music</strong> on, and I drink far too much <strong class="font-semibold text-white">tea</strong>.
+        </p>
+        <SlotMachine />
+        <p class="mt-3.5 text-sm text-gray-300">Match three reels to find out more.</p>
+      </section>
 
-      function rand(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
-
-      function initSlotMachine() {
-        var btn = document.getElementById("slot-spin");
-        if (!btn) return;
-
-        var reels = [
-          document.getElementById("reel-0"),
-          document.getElementById("reel-1"),
-          document.getElementById("reel-2"),
-        ];
-        var factEmoji = document.getElementById("fact-emoji");
-        var factLabel = document.getElementById("fact-label");
-        var factDetail = document.getElementById("fact-detail");
-        var canvas = document.getElementById("confetti-canvas");
-
-        var nextIndex = {};
-        var seen = {};
-        emojis.forEach(function (e) {
-          nextIndex[e] = 0;
-          seen[e] = false;
-        });
-
-        var spinning = false;
-        var spinCount = 0;
-        var hasWon = false;
-        var CELL = window.innerWidth >= 640 ? 96 : 80;
-
-        function weightedPick() {
-          var weights = emojis.map(function (e) {
-            return seen[e] ? 1 : 2;
-          });
-          var total = weights.reduce(function (a, b) {
-            return a + b;
-          }, 0);
-          var r = Math.random() * total;
-          for (var i = 0; i < weights.length; i++) {
-            r -= weights[i];
-            if (r <= 0) return i;
+      <!-- Links -->
+      <section class="px-7 pt-10">
+        <h2 class="text-2xl font-bold text-white">Links</h2>
+        <ul class="mt-2">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                  class="inline-block py-2 text-lg font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
           }
-          return emojis.length - 1;
-        }
-
-        function getNextFact(emoji) {
-          var slot = slots.find(function (s) {
-            return s.emoji === emoji;
-          });
-          if (!slot) return null;
-          var idx = nextIndex[emoji] % slot.facts.length;
-          nextIndex[emoji] = idx + 1;
-          return {
-            emoji: emoji,
-            label: slot.facts[idx].label,
-            detail: slot.facts[idx].detail,
-          };
-        }
-
-        function spinReel(el, target, count, duration) {
-          var items = [];
-          for (var i = 0; i < count; i++) items.push(rand(emojis));
-          items.push(target);
-
-          var html = "";
-          for (var i = 0; i < items.length; i++) {
-            html +=
-              '<div style="height:' +
-              CELL +
-              "px;line-height:" +
-              CELL +
-              'px;">' +
-              items[i] +
-              "</div>";
-          }
-          el.innerHTML = html;
-
-          var dist = (items.length - 1) * CELL;
-          return el.animate(
-            [
-              { transform: "translateY(0)" },
-              { transform: "translateY(-" + dist + "px)" },
-            ],
-            {
-              duration: duration,
-              easing: "cubic-bezier(0.2, 0.6, 0.3, 1)",
-              fill: "forwards",
-            },
-          ).finished;
-        }
-
-        function fireConfetti() {
-          var slotRow = document.getElementById("slot-row");
-          var rect = slotRow.getBoundingClientRect();
-          var originX = rect.left + rect.width / 2;
-          var originY = rect.top + rect.height / 2;
-
-          canvas.style.display = "block";
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-          var ctx = canvas.getContext("2d");
-          var colours = ["#6a2fb8", "#8b5cf6", "#38efdc", "#5ff5e6", "#fff"];
-          var particles = [];
-          for (var i = 0; i < 50; i++) {
-            particles.push({
-              x: originX + (Math.random() - 0.5) * 60,
-              y: originY,
-              vx: (Math.random() - 0.5) * 14,
-              vy: -Math.random() * 12 - 3,
-              size: Math.random() * 6 + 2,
-              colour: colours[Math.floor(Math.random() * colours.length)],
-              life: 1,
-            });
-          }
-          var frame = 0;
-          (function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            var alive = false;
-            for (var i = 0; i < particles.length; i++) {
-              var p = particles[i];
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += 0.35;
-              p.life -= 0.018;
-              if (p.life <= 0) continue;
-              alive = true;
-              ctx.globalAlpha = p.life;
-              ctx.fillStyle = p.colour;
-              ctx.fillRect(p.x, p.y, p.size, p.size);
-            }
-            ctx.globalAlpha = 1;
-            if (alive && ++frame < 100) requestAnimationFrame(draw);
-            else canvas.style.display = "none";
-          })();
-        }
-
-        btn.addEventListener("click", function () {
-          if (spinning) return;
-          spinning = true;
-          spinCount++;
-
-          var match;
-          if (spinCount === 1) {
-            match = false;
-          } else if (spinCount >= 3 && !hasWon) {
-            match = true;
-          } else {
-            match = Math.random() < 0.6;
-          }
-          var t0, t1, t2;
-          if (match) {
-            var pick = weightedPick();
-            t0 = t1 = t2 = emojis[pick];
-          } else {
-            t0 = rand(emojis);
-            t1 = rand(emojis);
-            t2 = rand(emojis);
-            while (t0 === t1 && t1 === t2) t2 = rand(emojis);
-          }
-
-          var p0 = spinReel(reels[0], t0, 10, 400);
-          var p1 = spinReel(reels[1], t1, 14, 550);
-          var p2 = spinReel(reels[2], t2, 18, 700);
-
-          Promise.all([p0, p1, p2])
-            .then(function () {
-              if (t0 === t1 && t1 === t2) {
-                var fact = getNextFact(t0);
-                if (fact) {
-                  hasWon = true;
-                  seen[t0] = true;
-                  factEmoji.textContent = fact.emoji;
-                  factLabel.textContent = fact.label;
-                  factDetail.textContent = fact.detail;
-                  fireConfetti();
-                }
-              }
-            })
-            .catch(function () {})
-            .finally(function () {
-              spinning = false;
-            });
-        });
-      }
-
-      initSlotMachine();
-      document.addEventListener("astro:after-swap", initSlotMachine);
-    })();
-  </script>
-
-  <!-- Links -->
-  <section class="mx-auto max-w-4xl px-4 pb-16">
-    <h2 class="font-mono text-lg text-gray-400">links</h2>
-    <ul class="mt-4 space-y-2 font-mono text-sm text-gray-300">
-      <li>
-        → <a
-          href="https://linkedin.com/in/olliechurch"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]"
-          >LinkedIn</a
-        >
-      </li>
-      <li>
-        → <a
-          href="https://github.com/olliechurch"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]"
-          >GitHub</a
-        >
-      </li>
-      <li>
-        → <a
-          href="mailto:olliemchurch@gmail.com"
-          class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]"
-          >olliemchurch@gmail.com</a
-        >
-      </li>
-    </ul>
-  </section>
-  <!-- Endnote -->
+        </ul>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
