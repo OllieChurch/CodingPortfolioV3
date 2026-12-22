@@ -1,0 +1,20 @@
+[
+    {
+        "title": "Foundations and Change: Lessons from Two Production Systems",
+        "audience": "Tech Academy",
+        "date": "2026-07-31",
+        "description": "What comes after landing the first job: the foundations that support growth, and the flexibility that supports change.",
+        "action": "Watch",
+        "url": "https://www.youtube.com/watch?v=mdgi9BGlIO8",
+        "postUrl": "/blog/techacademy-talk"
+    },
+    {
+        "title": "Do the Projects You Find Fun and Take Time To Process Rejection",
+        "audience": "The Scrimba Podcast",
+        "date": "2022-06-28",
+        "description": "Changing career into software: choosing what to learn, building a portfolio, and applying for jobs without commercial experience.",
+        "action": "Listen",
+        "url": "https://podcast.scrimba.com/69",
+        "postUrl": "/blog/scrimba-podcast"
+    }
+]
