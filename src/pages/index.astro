@@ -120,6 +120,36 @@ const techStack = [
     </div>
   </section>
 
+  <!-- Latest Posts -->
+  <section class="mx-auto max-w-4xl px-4 pb-12">
+    <div class="flex items-baseline justify-between gap-3">
+      <h2 class="font-mono text-lg text-gray-400">latest_posts</h2>
+      <a href="/blog" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
+        see more →
+      </a>
+    </div>
+    <div class="mt-6 grid gap-4">
+      {
+        latestPosts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            date={post.data.date}
+            description={post.data.description}
+            tags={post.data.tags}
+            slug={post.id}
+            readingTime={getReadingTime(post.body)}
+            image={post.data.image}
+            commentCount={
+              post.data.devtoUrl
+                ? commentCounts.get(post.data.devtoUrl)
+                : undefined
+            }
+          />
+        ))
+      }
+    </div>
+  </section>
+
   <!-- Off Duty -->
   <section class="mx-auto max-w-4xl px-4 pb-12">
     <h2 class="font-mono text-lg text-gray-400">off_duty</h2>
@@ -543,36 +573,6 @@ const techStack = [
       document.addEventListener("astro:after-swap", initSlotMachine);
     })();
   </script>
-
-  <!-- Latest Posts -->
-  <section class="mx-auto max-w-4xl px-4 pb-12">
-    <div class="flex items-baseline justify-between gap-3">
-      <h2 class="font-mono text-lg text-gray-400">latest_posts</h2>
-      <a href="/blog" class="font-mono text-sm text-[var(--color-cyan)] hover:underline md:hidden">
-        see more →
-      </a>
-    </div>
-    <div class="mt-6 grid gap-4">
-      {
-        latestPosts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            date={post.data.date}
-            description={post.data.description}
-            tags={post.data.tags}
-            slug={post.id}
-            readingTime={getReadingTime(post.body)}
-            image={post.data.image}
-            commentCount={
-              post.data.devtoUrl
-                ? commentCounts.get(post.data.devtoUrl)
-                : undefined
-            }
-          />
-        ))
-      }
-    </div>
-  </section>
 
   <!-- Links -->
   <section class="mx-auto max-w-4xl px-4 pb-16">
