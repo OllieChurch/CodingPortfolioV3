@@ -6,6 +6,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Comments from "../../components/Comments.astro";
 import CommentsSkeleton from "../../components/CommentsSkeleton.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import { getReadingTime } from "../../data/readingTime";
 
 // Prerendered: nothing here needs a server. The comments are a deferred
@@ -38,7 +39,11 @@ const formattedDate = new Date(post.data.date).toLocaleDateString("en-GB", {
   <article class="mx-auto max-w-4xl px-4 py-12">
     {
       post.data.image && (
-        <img src={post.data.image} alt="" class="mb-8 w-full rounded-xl" />
+        <ResponsiveImage
+          src={post.data.image}
+          eager
+          class="mb-8 w-full rounded-xl"
+        />
       )
     }
     <header class="mb-8">

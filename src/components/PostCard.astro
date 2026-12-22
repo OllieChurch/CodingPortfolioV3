@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from "./ResponsiveImage.astro";
+
 interface Props {
   title: string;
   date: Date;
@@ -7,6 +9,8 @@ interface Props {
   slug: string;
   readingTime?: number;
   image?: string;
+  /** Load the image straight away, for a card visible when the page opens. */
+  eagerImage?: boolean;
   commentCount?: number;
 }
 
@@ -18,6 +22,7 @@ const {
   slug,
   readingTime,
   image,
+  eagerImage,
   commentCount,
 } = Astro.props;
 
@@ -32,7 +37,15 @@ const formattedDate = new Date(date).toLocaleDateString("en-GB", {
   href={`/blog/${slug.toLowerCase()}`}
   class="block overflow-hidden rounded-lg border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] shadow-md shadow-black/20 transition-all hover:border-[var(--color-purple)] hover:shadow-lg hover:shadow-[var(--color-purple)]/10"
 >
-  {image && <img src={image} alt="" class="w-full h-48 object-cover" />}
+  {
+    image && (
+      <ResponsiveImage
+        src={image}
+        eager={eagerImage}
+        class="w-full h-48 object-cover"
+      />
+    )
+  }
   <div class="p-5">
     <h3 class="text-lg font-semibold">{title}</h3>
     <time
