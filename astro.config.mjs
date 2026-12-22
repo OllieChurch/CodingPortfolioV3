@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import netlify from '@astrojs/netlify';
 import node from '@astrojs/node';
+import { RESIZABLE_IMAGE_HOSTS } from './src/data/imageHosts.ts';
 
 // An adapter is always required: the on-demand blog post route and the deferred
 // comments island both need one, including under `astro dev`.
@@ -24,6 +25,8 @@ export default defineConfig({
   // static output the Netlify adapter skips that function entirely and every
   // /_server-islands/* request 404s.
   output: 'server',
+  // Lets Netlify's Image CDN resize the blog's header images.
+  image: { domains: RESIZABLE_IMAGE_HOSTS },
   adapter: isDev ? node({ mode: 'standalone' }) : netlify(),
   vite: {
     plugins: [tailwindcss()]

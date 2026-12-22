@@ -88,7 +88,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
 
     <div id="posts-list" class="flex flex-col gap-4">
       {
-        posts.map((post) => (
+        posts.map((post, i) => (
           <div data-tags={post.data.tags.join(",")}>
             <PostCard
               title={post.data.title}
@@ -98,6 +98,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
               slug={post.id}
               readingTime={getReadingTime(post.body)}
               image={post.data.image}
+              eagerImage={i === 0}
               commentCount={
                 post.data.devtoUrl
                   ? commentCounts.get(post.data.devtoUrl)
