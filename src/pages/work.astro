@@ -4,12 +4,18 @@ export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import projects from '../content/projects/projects.json';
+import talks from '../content/talks/talks.json';
 
 const side = projects.filter((p) => p.category === 'side');
+
+const sortedTalks = [...talks].sort((a, b) => b.date.localeCompare(a.date));
+const formatMonth = (date: string) =>
+  new Date(date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const sections = [
   { id: 'professional_experience' },
   { id: 'contract_work' },
+  { id: 'talks_and_podcasts' },
   { id: 'side_projects' },
 ];
 ---
@@ -214,6 +220,30 @@ const sections = [
         </div>
       </div>
     </article>
+
+    <!-- Talks and Podcasts -->
+    <h2 id="talks_and_podcasts" class="mt-16 scroll-mt-24 font-mono text-lg text-gray-400">talks_and_podcasts</h2>
+    <p class="mt-2 text-sm text-gray-500">Talks and interviews I've been invited to give.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {sortedTalks.map((talk) => (
+        <article class="flex flex-col rounded-lg border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <p class="text-sm text-[var(--color-cyan)]">{talk.audience}</p>
+            <time datetime={talk.date} class="font-mono text-sm text-[var(--color-purple-light)]">{formatMonth(talk.date)}</time>
+          </div>
+          <h3 class="mt-2 text-lg font-semibold text-white">{talk.title}</h3>
+          <p class="mt-3 text-sm text-gray-300">{talk.description}</p>
+          <div class="mt-auto flex flex-wrap gap-4 pt-4 text-sm">
+            <a href={talk.url} target="_blank" rel="noopener noreferrer" aria-label={`${talk.action}: ${talk.title}`} class="text-[var(--color-cyan)] hover:underline">
+              → {talk.action}
+            </a>
+            <a href={talk.postUrl} aria-label={`Read the post: ${talk.title}`} class="text-[var(--color-cyan)] hover:underline">
+              → Read the post
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
 
     <!-- Side Projects -->
     <h2 id="side_projects" class="mt-16 scroll-mt-24 font-mono text-lg text-gray-400">side_projects</h2>
