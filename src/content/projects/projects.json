@@ -104,7 +104,7 @@
         "repoUrl": "https://github.com/ollieChurch/IndianaDirector",
         "liveUrl": "https://indianalowncollins.co.uk/",
         "image": "",
-        "category": "client"
+        "category": "side"
     },
     {
         "title": "Trekking Guide's Website",
@@ -116,7 +116,7 @@
         "repoUrl": "https://github.com/ollieChurch/RajuTrekking",
         "liveUrl": "https://www.nepalwithraju.com/",
         "image": "",
-        "category": "client"
+        "category": "side"
     },
     {
         "title": "Actor's Portfolio",
@@ -130,6 +130,6 @@
         "repoUrl": "https://github.com/ollieChurch/ActingPortfolioIP",
         "liveUrl": "https://isobellepippin.co.uk/",
         "image": "",
-        "category": "client"
+        "category": "side"
     }
 ]
