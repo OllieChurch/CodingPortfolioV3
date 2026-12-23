@@ -26,8 +26,8 @@
         "category": "side"
     },
     {
-        "title": "My personal app",
-        "description": "An Android app with exactly one user: me. It replaced seven other apps, and if the trains are running late it moves my alarm earlier.",
+        "title": "OllieOS",
+        "description": "My day in one Android app, built just for me. It even checks the trains and moves my alarm if they're running late.",
         "techTags": [
             "Kotlin",
             "Jetpack Compose",
@@ -49,7 +49,7 @@
         ],
         "repoUrl": "",
         "liveUrl": "",
-        "status": "You need a game code to play",
+        "status": "Private project",
         "image": "",
         "category": "side"
     },
