@@ -47,7 +47,7 @@ const profileUrl = comment.authorUsername
       ) : (
         <span class="text-sm font-medium text-gray-200">{comment.author}</span>
       )}
-      {date && <time class="text-xs text-gray-500">{date}</time>}
+      {date && <time class="text-xs text-gray-400">{date}</time>}
     </div>
   </div>
 
@@ -55,7 +55,7 @@ const profileUrl = comment.authorUsername
   <div class="prose prose-invert prose-sm mt-2 max-w-none" set:html={comment.bodyHtml} />
 
   {comment.replies.length > 0 && (
-    <div class="mt-4 space-y-4 border-l border-[var(--color-bg-dark-card)] pl-4">
+    <div class="mt-4 space-y-4 border-l-2 border-[var(--color-line)] pl-4">
       {comment.replies.map((reply) => (
         <Comment comment={reply} />
       ))}

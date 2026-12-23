@@ -12,6 +12,8 @@ interface Props {
   /** Load the image straight away, for a card visible when the page opens. */
   eagerImage?: boolean;
   commentCount?: number;
+  /** The newest post: larger, with its image beside the text on a wide screen. */
+  featured?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   image,
   eagerImage,
   commentCount,
+  featured = false,
 } = Astro.props;
 
 const formattedDate = new Date(date).toLocaleDateString("en-GB", {
@@ -35,43 +38,34 @@ const formattedDate = new Date(date).toLocaleDateString("en-GB", {
 
 <a
   href={`/blog/${slug.toLowerCase()}`}
-  class="block overflow-hidden rounded-lg border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] shadow-md shadow-black/20 transition-all hover:border-[var(--color-purple)] hover:shadow-lg hover:shadow-[var(--color-purple)]/10"
+  class:list={[
+    "group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[var(--color-bg-dark-card)] shadow-xl shadow-black/40",
+    featured && "lg:flex-row lg:items-center",
+  ]}
 >
   {
     image && (
       <ResponsiveImage
         src={image}
         eager={eagerImage}
-        class="w-full h-48 object-cover"
+        sizes={featured ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+        class={`aspect-[16/9] w-full shrink-0 object-cover ${featured ? "lg:w-[56%] lg:self-stretch" : ""}`}
       />
     )
   }
-  <div class="p-5">
-    <h3 class="text-lg font-semibold">{title}</h3>
-    <time
-      datetime={new Date(date).toISOString()}
-      class="mt-1 block text-sm text-gray-400"
+  <div class={featured ? "p-6 lg:p-9" : "flex flex-1 flex-col p-5"}>
+    <h2
+      class:list={[
+        "text-white transition-colors group-hover:text-[var(--color-cyan)]",
+        featured ? "text-2xl leading-tight font-bold lg:text-3xl" : "text-lg leading-snug font-semibold",
+      ]}
     >
-      {formattedDate}{readingTime && <span> · {readingTime} min read</span>}{
-        commentCount ? (
-          <span>
-            {" "}
-            · {commentCount} {commentCount === 1 ? "comment" : "comments"}
-          </span>
-        ) : null
-      }
-    </time>
-    <p class="mt-2 text-sm text-gray-300">{description}</p>
-    {
-      tags.length > 0 && (
-        <div class="mt-3 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span class="rounded-full bg-[var(--color-bg-dark-card)] px-2.5 py-0.5 text-xs text-[var(--color-cyan)]">
-              {tag}
-            </span>
-          ))}
-        </div>
-      )
-    }
+      {title}
+    </h2>
+    <p class="mt-1.5 text-sm text-gray-400">
+      <time datetime={new Date(date).toISOString()}>{formattedDate}</time>{readingTime && ` · ${readingTime} min read`}{commentCount ? ` · ${commentCount} ${commentCount === 1 ? "comment" : "comments"}` : ""}
+    </p>
+    <p class:list={["mt-2.5 text-gray-300", featured ? "text-base leading-normal" : "text-sm leading-relaxed"]}>{description}</p>
+    {tags.length > 0 && <p class:list={["text-sm text-gray-400", featured ? "mt-4" : "mt-auto pt-4"]}>{tags.join(", ")}</p>}
   </div>
 </a>

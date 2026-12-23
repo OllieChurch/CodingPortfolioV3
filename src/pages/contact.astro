@@ -3,28 +3,44 @@
 export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  { label: 'Email', text: 'olliemchurch@gmail.com', href: 'mailto:olliemchurch@gmail.com' },
+  { label: 'LinkedIn', text: 'linkedin.com/in/olliechurch', href: 'https://linkedin.com/in/olliechurch' },
+  { label: 'GitHub', text: 'github.com/olliechurch', href: 'https://github.com/olliechurch' },
+];
 ---
 
 <BaseLayout title="Contact // Ollie" description="Get in touch with Ollie.">
-  <section class="mx-auto max-w-4xl px-4 py-12">
-    <h1 class="text-2xl font-bold text-[var(--color-cyan)] sm:text-3xl">contact</h1>
-    <p class="mt-4 text-gray-400">
-      Always happy to chat. Open to interesting conversations, talks, and collaborations.
-    </p>
-
-    <ul class="mt-8 space-y-4 font-mono text-sm">
-      <li class="flex items-center gap-3">
-        <span class="text-gray-500">email</span>
-        <a href="mailto:olliemchurch@gmail.com" class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]">olliemchurch@gmail.com</a>
-      </li>
-      <li class="flex items-center gap-3">
-        <span class="text-gray-500">linkedin</span>
-        <a href="https://linkedin.com/in/olliechurch" target="_blank" rel="noopener noreferrer" class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]">linkedin.com/in/olliechurch</a>
-      </li>
-      <li class="flex items-center gap-3">
-        <span class="text-gray-500">github</span>
-        <a href="https://github.com/olliechurch" target="_blank" rel="noopener noreferrer" class="text-[var(--color-purple-light)] hover:text-[var(--color-cyan)]">github.com/olliechurch</a>
-      </li>
-    </ul>
-  </section>
+  <div class="mx-auto max-w-[760px] px-5 pt-8 pb-12 sm:px-8 lg:pt-10">
+    <section class="mt-[90px] flow-root rounded-[2.25rem] bg-[var(--color-bg-dark-card)] px-7 pb-9 shadow-2xl shadow-black/50 sm:px-10">
+      <img
+        src="/ollie-profile.jpg"
+        alt="Ollie Church"
+        width="200"
+        height="200"
+        class="-mt-[90px] size-[200px] rounded-full object-cover object-[58%_34%] shadow-xl shadow-black/50"
+      />
+      <h1 class="mt-6 text-[2.75rem] leading-none font-extrabold tracking-tight text-white">Contact</h1>
+      <p class="mt-4 text-xl leading-snug font-semibold text-balance text-white">
+        Always happy to chat. Open to interesting conversations, talks, and collaborations.
+      </p>
+      <dl class="mt-7 grid gap-y-5 sm:grid-cols-[auto_1fr] sm:gap-x-10 sm:gap-y-3">
+        {links.map((link) => (
+          <div class="sm:contents">
+            <dt class="self-center text-base text-gray-400">{link.label}</dt>
+            <dd>
+              <a
+                href={link.href}
+                {...(link.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                class="inline-block py-1 text-lg font-semibold break-words text-[var(--color-cyan)] underline underline-offset-4 hover:text-white"
+              >
+                {link.text}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
 </BaseLayout>

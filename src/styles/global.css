@@ -9,7 +9,7 @@
         }
     }
     html {
-        font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        font-family: "Figtree Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
         font-size: 16px;
     }
 
@@ -21,20 +21,10 @@
 }
 
 @theme {
-    --color-bg-dark: #1e1f26;
-    --color-bg-dark-card: #262730;
-    --color-bg-dark-surface: #2a2b36;
-    --color-purple: #6a2fb8;
-    --color-purple-light: #8b5cf6;
-    --color-cyan: #38efdc;
-    --color-cyan-light: #5ff5e6;
-}
-
-/* The homepage: a darker page, so its cards stand out from it. */
-.home {
     --color-bg-dark: #17181e;
     --color-bg-dark-card: #262833;
     --color-bg-dark-surface: #2b2d3a;
     --color-line: #3d3f4f;
-    font-family: "Figtree Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --color-cyan: #38efdc;
+    --color-cyan-light: #5ff5e6;
 }

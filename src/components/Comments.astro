@@ -17,16 +17,16 @@ const articleUrl = data?.articleUrl ?? devtoUrl;
 
 {
   devtoUrl && (
-    <section class="mt-12 border-t border-[var(--color-bg-dark-card)] pt-8">
+    <section class="mt-12 rounded-[2.25rem] bg-[var(--color-bg-dark-card)] px-6 py-8 shadow-2xl shadow-black/50 sm:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-xl font-bold">
+        <h2 class="text-2xl font-bold text-white">
           {data && data.count > 0 ? `Comments (${data.count})` : "Comments"}
         </h2>
         <a
           href={articleUrl}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-purple)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[var(--color-purple-light)]"
+          class="inline-flex items-center min-h-11 gap-2 rounded-full bg-[var(--color-cyan)] px-5 text-sm font-bold text-[var(--color-bg-dark)] transition-colors hover:bg-[var(--color-cyan-light)]"
         >
           Join the conversation on Dev.to
           <svg
@@ -52,7 +52,7 @@ const articleUrl = data?.articleUrl ?? devtoUrl;
           ))}
         </div>
       ) : (
-        <p class="mt-4 text-sm text-gray-400">
+        <p class="mt-4 text-base text-gray-300">
           {data
             ? "No comments yet. Be the first to share your thoughts over on Dev.to."
             : "Comments live over on Dev.to. Head over to read and join in."}
