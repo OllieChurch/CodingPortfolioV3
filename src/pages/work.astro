@@ -253,7 +253,7 @@ const sections = [
         equalizeHeights();
         window.addEventListener('resize', equalizeHeights);
 
-        // Flip cards to front when grid comes into view
+        // Flip cards to front once the grid's top is a fifth of the way up the screen, however tall the grid is
         var observer = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (entry.isIntersecting && !hasFlippedOnScroll) {
@@ -265,7 +265,7 @@ const sections = [
               });
             }
           });
-        }, { threshold: 0.2 });
+        }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
 
         observer.observe(grid);
 
