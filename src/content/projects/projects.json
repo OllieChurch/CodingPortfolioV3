@@ -1,5 +1,59 @@
 [
     {
+        "title": "Unwrapped",
+        "description": "Puzzle gifts and wishlists. Hide a present behind a puzzle so it gets unwrapped even when there's nothing to wrap, or share a wishlist where nobody doubles up.",
+        "techTags": [
+            "React",
+            "TypeScript",
+            "Firebase"
+        ],
+        "repoUrl": "",
+        "liveUrl": "https://unwrappedgift.co.uk/about",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "My Tickets",
+        "description": "The start of a software factory. AI agents triage, build and review the work across my projects, and bring me the decisions that need a person.",
+        "techTags": [
+            "Python",
+            "GitHub Actions"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "status": "Private project",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "My personal app",
+        "description": "An Android app with exactly one user: me. It replaced seven other apps, and if the trains are running late it moves my alarm earlier.",
+        "techTags": [
+            "Kotlin",
+            "Jetpack Compose",
+            "Claude Code"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "blogUrl": "/blog/age-of-personal-software",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "Tabletop Screens",
+        "description": "Player screens for tabletop RPGs. The game master sends images, messages and puzzles to the players' tablets, and finds out the moment a puzzle is solved.",
+        "techTags": [
+            "React",
+            "TypeScript",
+            "Firebase"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "status": "You need a game code to play",
+        "image": "",
+        "category": "side"
+    },
+    {
         "title": "Pebble",
         "description": "White label rewards platform — assign points, redeem vouchers, bolt it onto any product. Orgs define their own rewards, no dev work required.",
         "techTags": [
