@@ -9,10 +9,17 @@ interface Props {
   src: string;
   /** Load straight away. Use it only for an image visible when the page opens. */
   eager?: boolean;
+  /** How wide the image is shown, for picking which size to download. */
+  sizes?: string;
   class?: string;
 }
 
-const { src, eager = false, class: className } = Astro.props;
+const {
+  src,
+  eager = false,
+  sizes = "(min-width: 1024px) 972px, 100vw",
+  class: className,
+} = Astro.props;
 const loading = eager ? "eager" : "lazy";
 ---
 
@@ -24,7 +31,7 @@ const loading = eager ? "eager" : "lazy";
       width={1536}
       height={672}
       widths={[400, 800, 1200, 1536]}
-      sizes="(min-width: 1024px) 972px, 100vw"
+      sizes={sizes}
       loading={loading}
       class={className}
     />

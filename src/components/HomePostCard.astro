@@ -1,0 +1,52 @@
+---
+// A post on the homepage. The newest one is `featured`: larger, with its
+// description. The blog page uses PostCard instead.
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { getPostUrl } from "../data/posts";
+
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  slug: string;
+  image?: string;
+  readingTime?: number;
+  commentCount?: number;
+  featured?: boolean;
+}
+
+const { title, date, description, slug, image, readingTime, commentCount, featured = false } = Astro.props;
+
+const meta = [
+  date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+  readingTime && `${readingTime} min read`,
+  commentCount && `${commentCount} ${commentCount === 1 ? "comment" : "comments"}`,
+].filter(Boolean);
+---
+
+<a
+  href={getPostUrl(slug)}
+  class="group block overflow-hidden rounded-[1.75rem] bg-[var(--color-bg-dark-card)] shadow-xl shadow-black/40"
+>
+  {
+    image && (
+      <ResponsiveImage
+        src={image}
+        sizes={featured ? "(min-width: 1024px) 700px, 100vw" : "(min-width: 640px) 350px, 100vw"}
+        class={`w-full object-cover ${featured ? "aspect-[2.2]" : "aspect-[16/10]"}`}
+      />
+    )
+  }
+  <div class={featured ? "p-6" : "p-5"}>
+    <h3
+      class:list={[
+        "text-white transition-colors group-hover:text-[var(--color-cyan)]",
+        featured ? "text-2xl leading-tight font-bold" : "text-base leading-snug font-semibold",
+      ]}
+    >
+      {title}
+    </h3>
+    <p class="mt-1.5 text-sm text-gray-400">{meta.join(" · ")}</p>
+    {featured && <p class="mt-2.5 text-base leading-normal text-gray-300">{description}</p>}
+  </div>
+</a>

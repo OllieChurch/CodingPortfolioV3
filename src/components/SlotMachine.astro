@@ -1,0 +1,356 @@
+---
+// Three reels that unlock a fact about Ollie when they match.
+---
+
+<div class="rounded-[1.75rem] bg-[var(--color-bg-dark)] p-3.5">
+  <div id="slot-row" class="flex gap-2">
+    <div class="h-24 flex-1 overflow-hidden rounded-3xl bg-[var(--color-bg-dark-surface)]">
+      <div id="reel-0" class="text-center text-5xl leading-24">🎮</div>
+    </div>
+    <div class="h-24 flex-1 overflow-hidden rounded-3xl bg-[var(--color-bg-dark-surface)]">
+      <div id="reel-1" class="text-center text-5xl leading-24">🎲</div>
+    </div>
+    <div class="h-24 flex-1 overflow-hidden rounded-3xl bg-[var(--color-bg-dark-surface)]">
+      <div id="reel-2" class="text-center text-5xl leading-24">☕</div>
+    </div>
+  </div>
+  <div aria-live="polite" class="mt-4 flex min-h-28 items-start gap-3.5 px-1">
+    <span id="fact-emoji" class="shrink-0 text-3xl">🎰</span>
+    <div class="min-w-0">
+      <p id="fact-label" class="font-bold text-white">No match yet</p>
+      <p id="fact-detail" class="mt-1 text-sm leading-normal text-gray-300">
+        Line up three of a kind to unlock a fact.
+      </p>
+    </div>
+  </div>
+  <button
+    id="slot-spin"
+    type="button"
+    class="min-h-12 w-full cursor-pointer rounded-full bg-[var(--color-cyan)] font-bold text-[var(--color-bg-dark)] transition-colors hover:bg-[var(--color-cyan-light)] active:scale-[0.98]"
+  >
+    spin
+  </button>
+</div>
+<canvas
+  id="confetti-canvas"
+  class="pointer-events-none fixed inset-0 z-50 h-full w-full"
+  style="display:none;"></canvas>
+
+<script is:inline>
+  (function () {
+    var slots = [
+      {
+        emoji: "🎮",
+        facts: [
+          {
+            label: "Reliable Favourites",
+            detail:
+              "Age Of Empires IV, Company Of Heroes 2, Valheim, Wildlands, Arc Raiders"
+          },
+          {
+            label: "Platform",
+            detail:
+              "I spent a long time as a console gamer, but now I mostly play on PC."
+          },
+          {
+            label: "Playing Now",
+            detail:
+              "Distributrains... which is as boring as it sounds to most \"normal\" people.",
+          },
+          {
+            label: "Most played",
+            detail:
+              "Factorio! Let me just sort out the copper plate bottleneck and then... oh god it's 3am!",
+          },
+        ],
+      },
+      {
+        emoji: "🎲",
+        facts: [
+          {
+            label: "Currently playing",
+            detail:
+              "Pandemic Legacy [Season 2]. Managing world supplies and disease through a post-apocalyptic campaign.",
+          },
+          {
+            label: "Takes all day",
+            detail:
+              "Mansions Of Madness. Lovecraftian, story-led, co-operative. You'll go insane or die trying.",
+          },
+          {
+            label: "Best 2 player",
+            detail:
+              "7 Wonders Duel. Multiple strategies. Forced to play what you've got rather than repeating each time",
+          },
+        ],
+      },
+      {
+        emoji: "✈️",
+        facts: [
+          {
+            label: "Last big trip",
+            detail:
+              "Nepal. Temples, mountains and seeing a leopard in the wild.",
+          },
+          {
+            label: "Next big trip",
+            detail:
+              "Canada. For the incredible mountain views, whales and bears.",
+          },
+          {
+            label: "Favourite trip",
+            detail:
+              "Driving start to finish on Route 66 in an open-top Mustang.",
+          },
+          {
+            label: "Memorable UK trip",
+            detail:
+              "Climbing Yr Wyddfa. Luckily the clouds cleared when we got to the top.",
+          },
+        ],
+      },
+      {
+        emoji: "☕",
+        facts: [
+          {
+            label: "Fuel",
+            detail:
+              "Tea. Always tea. Builder's strength, splash of milk, no sugar.",
+          },
+        ],
+      },
+      {
+        emoji: "🔐",
+        facts: [
+          {
+            label: "Favourite escape room",
+            detail:
+              "Secret Subway by E-Exit in Budapest. Fun puzzles and a moving escape pod.",
+          },
+          {
+            label: "Most impressive escape room set",
+            detail:
+              "Pirate Bay by Mystique Room in Budapest. A 3 story pirate ship!",
+          },
+          {
+            label: "Escape room win rate",
+            detail: "96.8% success rate and going strong",
+          },
+          {
+            label: "Rooms played",
+            detail: "125 escape rooms across 6 countries and counting.",
+          },
+        ],
+      },
+      {
+        emoji: "🎵",
+        facts: [
+          {
+            label: "Coding playlist",
+            detail:
+              "No lyrics. A lot of game soundtracks and cosy coffee shop jazz.",
+          },
+          {
+            label: "Off-duty listening",
+            detail:
+              "My library has everything from Paramore to Einaudi to Sondheim.",
+          },
+        ],
+      },
+    ];
+    var emojis = slots.map(function (s) {
+      return s.emoji;
+    });
+
+    function rand(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function initSlotMachine() {
+      var btn = document.getElementById("slot-spin");
+      if (!btn) return;
+
+      var reels = [
+        document.getElementById("reel-0"),
+        document.getElementById("reel-1"),
+        document.getElementById("reel-2"),
+      ];
+      var factEmoji = document.getElementById("fact-emoji");
+      var factLabel = document.getElementById("fact-label");
+      var factDetail = document.getElementById("fact-detail");
+      var canvas = document.getElementById("confetti-canvas");
+
+      var nextIndex = {};
+      var seen = {};
+      emojis.forEach(function (e) {
+        nextIndex[e] = 0;
+        seen[e] = false;
+      });
+
+      var spinning = false;
+      var spinCount = 0;
+      var hasWon = false;
+      // The height of one reel, measured at each spin because it changes with
+      // the screen size.
+      var CELL = 0;
+
+      function weightedPick() {
+        var weights = emojis.map(function (e) {
+          return seen[e] ? 1 : 2;
+        });
+        var total = weights.reduce(function (a, b) {
+          return a + b;
+        }, 0);
+        var r = Math.random() * total;
+        for (var i = 0; i < weights.length; i++) {
+          r -= weights[i];
+          if (r <= 0) return i;
+        }
+        return emojis.length - 1;
+      }
+
+      function getNextFact(emoji) {
+        var slot = slots.find(function (s) {
+          return s.emoji === emoji;
+        });
+        if (!slot) return null;
+        var idx = nextIndex[emoji] % slot.facts.length;
+        nextIndex[emoji] = idx + 1;
+        return {
+          emoji: emoji,
+          label: slot.facts[idx].label,
+          detail: slot.facts[idx].detail,
+        };
+      }
+
+      function spinReel(el, target, count, duration) {
+        var items = [];
+        for (var i = 0; i < count; i++) items.push(rand(emojis));
+        items.push(target);
+
+        var html = "";
+        for (var i = 0; i < items.length; i++) {
+          html +=
+            '<div style="height:' +
+            CELL +
+            "px;line-height:" +
+            CELL +
+            'px;">' +
+            items[i] +
+            "</div>";
+        }
+        el.innerHTML = html;
+
+        var dist = (items.length - 1) * CELL;
+        return el.animate(
+          [
+            { transform: "translateY(0)" },
+            { transform: "translateY(-" + dist + "px)" },
+          ],
+          {
+            duration: duration,
+            easing: "cubic-bezier(0.2, 0.6, 0.3, 1)",
+            fill: "forwards",
+          },
+        ).finished;
+      }
+
+      function fireConfetti() {
+        var slotRow = document.getElementById("slot-row");
+        var rect = slotRow.getBoundingClientRect();
+        var originX = rect.left + rect.width / 2;
+        var originY = rect.top + rect.height / 2;
+
+        canvas.style.display = "block";
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        var ctx = canvas.getContext("2d");
+        var colours = ["#1fb5a6", "#38efdc", "#5ff5e6", "#c3c6d1", "#fff"];
+        var particles = [];
+        for (var i = 0; i < 50; i++) {
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 12 - 3,
+            size: Math.random() * 6 + 2,
+            colour: colours[Math.floor(Math.random() * colours.length)],
+            life: 1,
+          });
+        }
+        var frame = 0;
+        (function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var alive = false;
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.life -= 0.018;
+            if (p.life <= 0) continue;
+            alive = true;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.colour;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+          ctx.globalAlpha = 1;
+          if (alive && ++frame < 100) requestAnimationFrame(draw);
+          else canvas.style.display = "none";
+        })();
+      }
+
+      btn.addEventListener("click", function () {
+        if (spinning) return;
+        spinning = true;
+        CELL = reels[0].parentElement.clientHeight;
+        spinCount++;
+
+        var match;
+        if (spinCount === 1) {
+          match = false;
+        } else if (spinCount >= 3 && !hasWon) {
+          match = true;
+        } else {
+          match = Math.random() < 0.6;
+        }
+        var t0, t1, t2;
+        if (match) {
+          var pick = weightedPick();
+          t0 = t1 = t2 = emojis[pick];
+        } else {
+          t0 = rand(emojis);
+          t1 = rand(emojis);
+          t2 = rand(emojis);
+          while (t0 === t1 && t1 === t2) t2 = rand(emojis);
+        }
+
+        var p0 = spinReel(reels[0], t0, 10, 400);
+        var p1 = spinReel(reels[1], t1, 14, 550);
+        var p2 = spinReel(reels[2], t2, 18, 700);
+
+        Promise.all([p0, p1, p2])
+          .then(function () {
+            if (t0 === t1 && t1 === t2) {
+              var fact = getNextFact(t0);
+              if (fact) {
+                hasWon = true;
+                seen[t0] = true;
+                factEmoji.textContent = fact.emoji;
+                factLabel.textContent = fact.label;
+                factDetail.textContent = fact.detail;
+                fireConfetti();
+              }
+            }
+          })
+          .catch(function () {})
+          .finally(function () {
+            spinning = false;
+          });
+      });
+    }
+
+    initSlotMachine();
+    document.addEventListener("astro:after-swap", initSlotMachine);
+  })();
+</script>

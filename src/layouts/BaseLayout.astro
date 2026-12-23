@@ -7,9 +7,11 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Extra classes for the body, such as a page's own colours. */
+  bodyClass?: string;
 }
 
-const { title, description = "Founding Software Engineer building payments infrastructure with serverless and .NET on AWS. Portfolio, blog, and career journey.", image } = Astro.props;
+const { title, description = "Founding Software Engineer building payments infrastructure with serverless and .NET on AWS. Portfolio, blog, and career journey.", image, bodyClass } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://olliechurch.co.uk');
 const ogImage = image ?? new URL('/og-default.jpg', canonicalUrl.origin).href;
@@ -39,7 +41,7 @@ const ogImage = image ?? new URL('/og-default.jpg', canonicalUrl.origin).href;
     <title>{title}</title>
     <ViewTransitions />
   </head>
-  <body class="flex min-h-screen flex-col bg-[var(--color-bg-dark)] text-gray-100">
+  <body class:list={["flex min-h-screen flex-col bg-[var(--color-bg-dark)] text-gray-100", bodyClass]}>
     <Navigation />
     <main class="flex-1">
       <slot />
