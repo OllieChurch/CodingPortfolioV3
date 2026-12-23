@@ -1,0 +1,56 @@
+---
+import type { ProjectEntry } from '../data/projects';
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+---
+
+<!-- The script in work.astro flips every card inside a .flip-grid. -->
+<div class="flip-card cursor-pointer" style="perspective: 1000px;">
+  <div class="flip-card-inner relative w-full transition-transform duration-500 flipped" style="transform-style: preserve-3d;">
+    <!-- Front: title + description -->
+    <div class="flip-card-front rounded-[1.75rem] bg-[var(--color-bg-dark-card)] p-6 shadow-xl shadow-black/40" style="backface-visibility: hidden;">
+      <h3 class="text-lg leading-snug font-semibold text-white">{project.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-gray-300">{project.description}</p>
+    </div>
+    <!-- Back: tech tags + links -->
+    <div class="flip-card-back absolute inset-0 rounded-[1.75rem] bg-[var(--color-bg-dark-surface)] p-6 text-center shadow-xl shadow-black/40 flex flex-col justify-center items-center" style="backface-visibility: hidden; transform: rotateY(180deg);">
+      <p class="text-base font-bold text-white">Built with</p>
+      <p class="mt-1 text-sm text-gray-300">{project.techTags.join(", ")}</p>
+      {(project.repoUrl || project.liveUrl || project.blogUrl) ? (
+        <div class="mt-4 flex gap-4">
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+              Code
+            </a>
+          )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+              Live
+            </a>
+          )}
+          {project.blogUrl && (
+            <a href={project.blogUrl} class="text-sm font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
+              Read the post
+            </a>
+          )}
+        </div>
+      ) : project.status && (
+        <p class="mt-4 text-sm text-gray-400 italic">{project.status}</p>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .flip-card-inner.flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-card-back {
+    top: 0;
+    height: 100%;
+  }
+</style>

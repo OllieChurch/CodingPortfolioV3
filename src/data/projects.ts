@@ -8,6 +8,10 @@ export interface ProjectEntry {
     techTags: string[];
     repoUrl?: string;
     liveUrl?: string;
+    /** Path of a post on this site about the project. */
+    blogUrl?: string;
+    /** Shown in place of links when the project has none. */
+    status?: string;
     image?: string;
 }
 

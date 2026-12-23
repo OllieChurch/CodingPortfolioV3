@@ -3,6 +3,7 @@
 export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectFlipCard from '../components/ProjectFlipCard.astro';
 import projects from '../content/projects/projects.json';
 import { formatTalkMonth, sortedTalks } from '../data/talks';
 
@@ -218,58 +219,20 @@ const sections = [
       <!-- Side Projects -->
       <h2 id="side_projects" class="mt-16 scroll-mt-24 text-2xl font-bold text-white">Side projects</h2>
       <p class="mt-2 text-base text-gray-400">Curiosity projects, experiments, and portfolio work for others.</p>
-      <div id="side-projects-grid" class="mt-6 grid gap-6 sm:grid-cols-2">
+      <div class="flip-grid mt-6 grid gap-6 sm:grid-cols-2">
         {side.map((project) => (
-          <div class="flip-card cursor-pointer" style="perspective: 1000px;">
-            <div class="flip-card-inner relative w-full transition-transform duration-500 flipped" style="transform-style: preserve-3d;">
-              <!-- Front: title + description -->
-              <div class="flip-card-front rounded-[1.75rem] bg-[var(--color-bg-dark-card)] p-6 shadow-xl shadow-black/40" style="backface-visibility: hidden;">
-                <h3 class="text-lg leading-snug font-semibold text-white">{project.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-gray-300">{project.description}</p>
-              </div>
-              <!-- Back: tech tags + links -->
-              <div class="flip-card-back absolute inset-0 rounded-[1.75rem] bg-[var(--color-bg-dark-surface)] p-6 text-center shadow-xl shadow-black/40 flex flex-col justify-center items-center" style="backface-visibility: hidden; transform: rotateY(180deg);">
-                <p class="text-base font-bold text-white">Built with</p>
-                <p class="mt-1 text-sm text-gray-300">{project.techTags.join(", ")}</p>
-                {(project.repoUrl || project.liveUrl) ? (
-                  <div class="mt-4 flex gap-4">
-                    {project.repoUrl && (
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
-                        Code
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-cyan)] underline underline-offset-4 hover:text-white">
-                        Live
-                      </a>
-                    )}
-                  </div>
-                ) : project.status && (
-                  <p class="mt-4 text-sm text-gray-400 italic">{project.status}</p>
-                )}
-              </div>
-            </div>
-          </div>
+          <ProjectFlipCard project={project} />
         ))}
       </div>
     </div>
   </div>
 
-  <style>
-    .flip-card-inner.flipped {
-      transform: rotateY(180deg);
-    }
-    .flip-card-back {
-      top: 0;
-      height: 100%;
-    }
-  </style>
-
   <script is:inline>
     (function() {
       function initFlipCards() {
-        var grid = document.getElementById('side-projects-grid');
-        if (!grid) return;
+        document.querySelectorAll('.flip-grid').forEach(initGrid);
+      }
+      function initGrid(grid) {
         var cards = grid.querySelectorAll('.flip-card');
         var hasFlippedOnScroll = false;
 
@@ -290,7 +253,7 @@ const sections = [
         equalizeHeights();
         window.addEventListener('resize', equalizeHeights);
 
-        // Flip cards to front when grid comes into view
+        // Flip cards to front once the grid's top is a fifth of the way up the screen, however tall the grid is
         var observer = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (entry.isIntersecting && !hasFlippedOnScroll) {
@@ -302,7 +265,7 @@ const sections = [
               });
             }
           });
-        }, { threshold: 0.2 });
+        }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
 
         observer.observe(grid);
 

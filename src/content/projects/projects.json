@@ -1,5 +1,60 @@
 [
     {
+        "title": "Unwrapped",
+        "description": "Puzzle gifts and wishlists. Hide a present behind a puzzle so it gets unwrapped even when there's nothing to wrap, or share a wishlist where nobody doubles up.",
+        "techTags": [
+            "React",
+            "TypeScript",
+            "Firebase"
+        ],
+        "repoUrl": "",
+        "liveUrl": "https://unwrappedgift.co.uk/about",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "My Tickets",
+        "description": "The start of a software factory. AI agents triage, build and review the work across my projects, and bring me the decisions that need a person.",
+        "techTags": [
+            "Python",
+            "GitHub Actions"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "status": "Private project",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "OllieOS",
+        "description": "The operating system for my day. Calendar, tasks, work, sleep, health, gym and travel run as one system, and each part acts on the others. It works my alarm back from the day ahead, moves it if the trains go wrong, plans my journeys, and puts what matters next in front of me.",
+        "techTags": [
+            "Kotlin",
+            "Jetpack Compose",
+            "Gemini Nano",
+            "Claude Code"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "blogUrl": "/blog/age-of-personal-software",
+        "image": "",
+        "category": "side"
+    },
+    {
+        "title": "Tabletop Screens",
+        "description": "A hub for creating and running tabletop RPGs. The game master builds the adventure, then manages the live game from one place, sending handouts, secret messages and timers to the screens around the table. Built-in features bring players in too, such as interactive puzzles they solve together in real time.",
+        "techTags": [
+            "React",
+            "TypeScript",
+            "Firebase"
+        ],
+        "repoUrl": "",
+        "liveUrl": "",
+        "status": "Private project",
+        "image": "",
+        "category": "side"
+    },
+    {
         "title": "Pebble",
         "description": "White label rewards platform — assign points, redeem vouchers, bolt it onto any product. Orgs define their own rewards, no dev work required.",
         "techTags": [
@@ -15,7 +70,7 @@
     },
     {
         "title": "Maxwell Mysteries",
-        "description": "A duo of puzzle games where players solve puzzles to find the clues and unravel the mystery. Built during Covid to bring the joy of escape rooms home. You can purchase the full games from Paradox Parlours and take a look at the demo linked here.",
+        "description": "A duo of puzzle games where players solve puzzles to find the clues and unravel the mystery. Built during Covid to bring the joy of escape rooms home. The full games were sold from 2020 to 2026, and you can still play the demo.",
         "techTags": [
             "React",
             "CSS"
