@@ -42,7 +42,7 @@
     },
     {
         "title": "Tabletop Screens",
-        "description": "A control room for running tabletop RPGs. The game master preps whole adventures, sends handouts, secret messages and timers to any screen at the table, and watches them all live. Players crack seven kinds of puzzle together, from padlocks to codebreakers, and see each other's moves as they happen.",
+        "description": "A hub for creating and running tabletop RPGs. The game master builds the adventure, then manages the live game from one place, sending handouts, secret messages and timers to the screens around the table. Built-in features bring players in too, such as interactive puzzles they solve together in real time.",
         "techTags": [
             "React",
             "TypeScript",
