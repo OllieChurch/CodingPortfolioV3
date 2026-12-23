@@ -8,10 +8,11 @@ import projects from '../content/projects/projects.json';
 import { formatTalkMonth, sortedTalks } from '../data/talks';
 
 const side = projects.filter((p) => p.category === 'side');
+const client = projects.filter((p) => p.category === 'client');
 
 const sections = [
   { id: 'professional_experience', label: 'Professional experience' },
-  { id: 'contract_work', label: 'Contract work' },
+  { id: 'client_work', label: 'Client work' },
   { id: 'talks_and_podcasts', label: 'Talks and podcasts' },
   { id: 'side_projects', label: 'Side projects' },
 ];
@@ -145,9 +146,9 @@ const sections = [
         </div>
       </article>
 
-      <!-- Contract Work -->
-      <h2 id="contract_work" class="mt-16 scroll-mt-24 text-2xl font-bold text-white">Contract work</h2>
-      <p class="mt-2 text-base text-gray-400">Focussed work package engagements alongside full-time work.</p>
+      <!-- Client Work -->
+      <h2 id="client_work" class="mt-16 scroll-mt-24 text-2xl font-bold text-white">Client work</h2>
+      <p class="mt-2 text-base text-gray-400">A contract alongside full-time work, and websites I've made for people I know.</p>
 
       <!-- Legal services firm (contract) -->
       <article class="mt-6 rounded-[2.25rem] bg-[var(--color-bg-dark-card)] px-6 py-8 shadow-2xl shadow-black/50 sm:px-8">
@@ -195,6 +196,13 @@ const sections = [
         </div>
       </article>
 
+      <!-- Websites for people Ollie knows. Not contracts, so nothing here should call them that. -->
+      <div class="flip-grid mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {client.map((project) => (
+          <ProjectFlipCard project={project} />
+        ))}
+      </div>
+
       <!-- Talks and Podcasts -->
       <h2 id="talks_and_podcasts" class="mt-16 scroll-mt-24 text-2xl font-bold text-white">Talks and podcasts</h2>
       <p class="mt-2 text-base text-gray-400">Talks and interviews I've been invited to give.</p>
@@ -218,7 +226,7 @@ const sections = [
 
       <!-- Side Projects -->
       <h2 id="side_projects" class="mt-16 scroll-mt-24 text-2xl font-bold text-white">Side projects</h2>
-      <p class="mt-2 text-base text-gray-400">Curiosity projects, experiments, and portfolio work for others.</p>
+      <p class="mt-2 text-base text-gray-400">Curiosity projects, experiments, and things I wanted to exist.</p>
       <div class="flip-grid mt-6 grid gap-6 sm:grid-cols-2">
         {side.map((project) => (
           <ProjectFlipCard project={project} />
