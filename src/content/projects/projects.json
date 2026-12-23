@@ -27,10 +27,11 @@
     },
     {
         "title": "OllieOS",
-        "description": "My day in one Android app, built just for me. It even checks the trains and moves my alarm if they're running late.",
+        "description": "The operating system for my day. Calendar, tasks, work, sleep, health, gym and travel run as one system, and each part acts on the others. It works my alarm back from the day ahead, moves it if the trains go wrong, plans my journeys, and puts what matters next in front of me.",
         "techTags": [
             "Kotlin",
             "Jetpack Compose",
+            "Gemini Nano",
             "Claude Code"
         ],
         "repoUrl": "",
