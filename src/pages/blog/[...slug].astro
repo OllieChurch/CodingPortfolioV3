@@ -35,6 +35,7 @@ const formattedDate = new Date(post.data.date).toLocaleDateString("en-GB", {
   title={`${post.data.title} // Ollie`}
   description={post.data.description}
   image={post.data.image}
+  noindex={!post.data.published}
 >
   <article class="mx-auto max-w-[1000px] px-5 pt-10 pb-12 sm:px-8">
     <header class="overflow-hidden rounded-[2.25rem] bg-[var(--color-bg-dark-card)] shadow-2xl shadow-black/50">
