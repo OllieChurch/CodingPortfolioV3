@@ -8,6 +8,7 @@ Personal portfolio and blog built with [Astro](https://astro.build), [Tailwind C
 - Markdown blog with optional header images and Open Graph meta tags
 - Project showcase
 - Contact page
+- RSS feed at `/rss.xml` and a sitemap at `/sitemap.xml`, both listing only published posts
 - Dark theme throughout
 
 ## Tech stack

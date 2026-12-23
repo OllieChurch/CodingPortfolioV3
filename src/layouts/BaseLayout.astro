@@ -1,6 +1,7 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
 import Navigation from '../components/Navigation.astro';
+import { getCanonicalUrl } from '../data/siteUrls';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 
@@ -8,12 +9,15 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Keeps the page out of search results, such as an unpublished post. */
+  noindex?: boolean;
 }
 
-const { title, description = "Founding Software Engineer building payments infrastructure with serverless and .NET on AWS. Portfolio, blog, and career journey.", image } = Astro.props;
+const { title, description = "Founding Software Engineer building payments infrastructure with serverless and .NET on AWS. Portfolio, blog, and career journey.", image, noindex = false } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://olliechurch.co.uk');
-const ogImage = image ?? new URL('/og-default.jpg', canonicalUrl.origin).href;
+const site = Astro.site ?? new URL('https://olliechurch.co.uk');
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname, site);
+const ogImage = image ?? new URL('/og-default.jpg', site).href;
 ---
 
 <html lang="en" class="dark">
@@ -23,12 +27,14 @@ const ogImage = image ?? new URL('/og-default.jpg', canonicalUrl.origin).href;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <link rel="alternate" type="application/rss+xml" title="Blog // Ollie" href="/rss.xml" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
 
     <!-- Twitter -->
