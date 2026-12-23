@@ -42,7 +42,7 @@
     },
     {
         "title": "Tabletop Screens",
-        "description": "Player screens for tabletop RPGs. The game master sends images, messages and puzzles to the players' tablets, and finds out the moment a puzzle is solved.",
+        "description": "A control room for running tabletop RPGs. The game master preps whole adventures, sends handouts, secret messages and timers to any screen at the table, and watches them all live. Players crack seven kinds of puzzle together, from padlocks to codebreakers, and see each other's moves as they happen.",
         "techTags": [
             "React",
             "TypeScript",
