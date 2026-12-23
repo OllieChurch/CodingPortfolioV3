@@ -2,7 +2,6 @@
 // Static: built at deploy time and served from the CDN.
 export const prerender = true;
 
-import "@fontsource-variable/figtree";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomePostCard from "../components/HomePostCard.astro";
 import SlotMachine from "../components/SlotMachine.astro";
@@ -91,7 +90,7 @@ const links = [
 ];
 ---
 
-<BaseLayout title="Ollie Church // Software Engineer" bodyClass="home">
+<BaseLayout title="Ollie Church // Software Engineer">
   <!-- On a phone: profile, career, posts, talks, off duty, links. On a wide
        screen the profile, off duty and links share the left column. -->
   <div

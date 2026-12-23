@@ -20,19 +20,20 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
 ---
 
 <BaseLayout title="Blog // Ollie" description="All blog posts by Ollie.">
-  <section class="mx-auto max-w-4xl px-4 py-12">
-    <h1 class="mb-6 text-2xl font-bold text-[var(--color-cyan)] sm:text-3xl">
-      blog
+  <section class="mx-auto max-w-[1200px] px-5 pt-10 pb-12 sm:px-8">
+    <div class="mb-8 flex flex-wrap items-start justify-between gap-x-8 gap-y-5">
+    <h1 class="text-[2.75rem] leading-none font-extrabold tracking-tight text-white">
+      Blog
     </h1>
 
     <!-- Tag filter dropdown -->
-    <div class="mb-6 relative">
+    <div class="relative">
       <button
         id="tag-toggle"
-        class="cursor-pointer flex items-center gap-2 rounded-lg border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] px-4 py-2.5 text-sm text-gray-300 transition-colors hover:border-[var(--color-purple)]"
+        class="cursor-pointer flex items-center min-h-11 gap-2 rounded-full bg-[var(--color-bg-dark-card)] px-5 text-sm font-semibold text-white shadow-lg shadow-black/40 transition-colors hover:text-[var(--color-cyan)]"
       >
         <svg
-          class="h-4 w-4 text-gray-500"
+          class="h-4 w-4 text-gray-400"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -45,7 +46,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
         >
         <span id="tag-label">Filter by tag</span>
         <svg
-          class="h-3 w-3 ml-1 text-gray-500 transition-transform"
+          class="h-3 w-3 ml-1 text-gray-400 transition-transform"
           id="tag-chevron"
           fill="none"
           viewBox="0 0 24 24"
@@ -63,18 +64,18 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
       <!-- Dropdown -->
       <div
         id="tag-dropdown"
-        class="hidden absolute z-20 mt-2 w-64 rounded-lg border border-[var(--color-bg-dark-card)] bg-[var(--color-bg-dark-surface)] p-2 shadow-lg shadow-black/30"
+        class="hidden absolute left-0 z-20 mt-2 max-h-96 w-64 overflow-y-auto rounded-3xl bg-[var(--color-bg-dark-surface)] p-3 shadow-2xl shadow-black/60 sm:right-0 sm:left-auto"
       >
         <button
           data-tag="all"
-          class="tag-opt w-full text-left rounded px-3 py-2 text-sm text-gray-300 hover:bg-[var(--color-bg-dark-card)] cursor-pointer"
+          class="tag-opt w-full text-left rounded-xl px-3 py-2 text-sm text-gray-300 hover:bg-[var(--color-line)] cursor-pointer"
           >Show all</button
         >
         {
           [...new Set(posts.flatMap((p) => p.data.tags))].sort().map((tag) => (
             <button
               data-tag={tag}
-              class="tag-opt w-full text-left rounded px-3 py-2 text-sm text-gray-300 hover:bg-[var(--color-bg-dark-card)] cursor-pointer flex items-center justify-between"
+              class="tag-opt w-full text-left rounded-xl px-3 py-2 text-sm text-gray-300 hover:bg-[var(--color-line)] cursor-pointer flex items-center justify-between"
             >
               <span>{tag}</span>
               <span class="tag-check hidden text-[var(--color-cyan)] text-xs">
@@ -85,11 +86,12 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
         }
       </div>
     </div>
+    </div>
 
-    <div id="posts-list" class="flex flex-col gap-4">
+    <div id="posts-list" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         posts.map((post, i) => (
-          <div data-tags={post.data.tags.join(",")}>
+          <div data-tags={post.data.tags.join(",")} class={i === 0 ? "sm:col-span-2 lg:col-span-3" : undefined}>
             <PostCard
               title={post.data.title}
               date={post.data.date}
@@ -99,6 +101,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
               readingTime={getReadingTime(post.body)}
               image={post.data.image}
               eagerImage={i === 0}
+              featured={i === 0}
               commentCount={
                 post.data.devtoUrl
                   ? commentCounts.get(post.data.devtoUrl)
@@ -111,7 +114,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
     </div>
     <p
       id="no-posts"
-      class="hidden py-12 text-center text-sm text-gray-500 italic"
+      class="hidden py-12 text-center text-sm text-gray-400 italic"
     >
       Nothing here but us geese. 🪿
     </p>
@@ -186,7 +189,7 @@ const commentCounts = await getDevtoCommentCounts(devtoUrls);
           selected.forEach(function (tag) {
             var chip = document.createElement("button");
             chip.className =
-              "cursor-pointer flex items-center gap-1 rounded-full bg-[var(--color-purple)] px-2.5 py-1 text-xs text-white";
+              "cursor-pointer flex items-center gap-1 rounded-full bg-[var(--color-cyan)] px-3 py-1 text-sm font-semibold text-[var(--color-bg-dark)]";
             chip.innerHTML = tag + ' <span class="opacity-70">✕</span>';
             chip.addEventListener("click", function () {
               selected = selected.filter(function (s) {
